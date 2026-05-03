@@ -1,6 +1,6 @@
 const express = require("express");
 const { createHandler } = require("graphql-http/lib/use/express");
-const schema = require("./schema.js");
+const graphqlSchema = require("./schema.js");
 // create express app
 const app = express();
 app.listen(3000, () => {
@@ -12,4 +12,4 @@ app.get("/", (req, res) => {
 });
 
 //GraphQL endpoint
-app.all("/graphql", createHandler({ schema }));
+app.all("/graphql", createHandler({ schema: graphqlSchema }));
