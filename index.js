@@ -12,4 +12,17 @@ app.get("/", (req, res) => {
 });
 
 //GraphQL endpoint
-app.all("/graphql", createHandler({ schema: graphqlSchema }));
+app.all(
+  "/graphql",
+  createHandler({
+    schema: graphqlSchema,
+    //Global error formatter
+    formatError: (err) => {
+      if (err.originalError) {
+        const message = err.originalError.message;
+        return message;
+      }
+      return err;
+    },
+  }),
+);
