@@ -1,5 +1,6 @@
 const express = require("express");
-
+const { createHandler } = require("graphql-http/lib/use/express");
+const schema = require("./schema.js");
 // create express app
 const app = express();
 app.listen(3000, () => {
@@ -9,3 +10,6 @@ app.listen(3000, () => {
 app.get("/", (req, res) => {
   res.send("Welocme to product mangement system using GraphQL API");
 });
+
+//GraphQL endpoint
+app.all("/graphql", createHandler({ schema }));
