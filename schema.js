@@ -11,7 +11,7 @@ const products = require("./data.js");
 
 // Product type
 const productType = new GraphQLObjectType({
-  name: "Product",
+  name: "productType",
   fields: () => ({
     id: { type: GraphQLID },
     name: { type: GraphQLString },
@@ -33,7 +33,7 @@ const Rootmutation = new GraphQLObjectType({
       },
       resolve(_, { name, price, categoryId }) {
         const newProduct = {
-          id: products.length + 1,
+          id: String(products.length + 1),
           name,
           price,
           categoryId,
@@ -43,24 +43,20 @@ const Rootmutation = new GraphQLObjectType({
       },
     },
     updateProductByID: {
-      name: "updateProductByID",
-      fields: () => ({
-        type: productType,
-        args: {
-          name: { type: new GraphQLNonNull(GraphQLString) },
-          price: { type: new GraphQLNonNull(GraphQLInt) },
-          categoryId: { type: new GraphQLNonNull(GraphQLInt) },
-        },
-        resolve(_, { name, price, categoryId }) {
-          const selectedProduct = products.filter(
-            (product) => product.id === id,
-          )[0];
-          selectedProduct.name = name;
-          selectedProduct.price = price;
-          selectedProduct.categoryId = categoryId;
-          return selectedProduct;
-        },
-      }),
+      type: productType,
+      args: {
+        id: { type: new GraphQLNonNull(GraphQLID) },
+        name: { type: GraphQLString },
+        price: { type: GraphQLInt },
+        categoryId: { type: GraphQLInt },
+      },
+      resolve(_, { id, name, price, categoryId }) {
+        const selectedProduct = products.find((product) => product.id === id);
+        selectedProduct.name = name;
+        selectedProduct.price = price;
+        selectedProduct.categoryId = categoryId;
+        return selectedProduct;
+      },
     },
   }),
 });
@@ -81,9 +77,7 @@ const RootQuery = new GraphQLObjectType({
         id: { type: new GraphQLNonNull(GraphQLID) },
       },
       resolve(_, { id }) {
-        const selectedProduct = products.filter(
-          (product) => product.id === id,
-        )[0];
+        const selectedProduct = products.find((product) => product.id === id);
         return selectedProduct;
       },
     },
