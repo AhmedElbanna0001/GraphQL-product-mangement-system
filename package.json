@@ -1,0 +1,17 @@
+{
+  "name": "graphql_product_management",
+  "version": "1.0.0",
+  "description": "A product mangement system using GraphQL API",
+  "license": "ISC",
+  "author": "Ahmed Tarek",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "graphql": "^16.13.2",
+    "graphql-http": "^1.22.4"
+  }
+}
